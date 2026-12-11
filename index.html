@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NTA JEE Main CBT Mock Portal — Part Test (3) PCM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --nta-navy: #12355b;
+      --nta-navy-dark: #0b223c;
+      --nta-blue: #1d63b8;
+      --nta-blue-light: #e8f1fc;
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --st-not-visited: #e2e8f0;
+      --st-not-answered: #ef4444;
+      --st-answered: #16a34a;
+      --st-review: #7c3aed;
+      --st-review-ans: #6d28d9;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .top-header {
+      background: linear-gradient(90deg, var(--nta-navy-dark) 0%, var(--nta-navy) 100%);
+      color: #fff;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(11, 34, 60, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-block { display: flex; align-items: center; gap: 12px; }
+    .nta-badge {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.4px;
+    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }
+    .brand-sub { font-size: 12px; color: #cbd5e1; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .timer-pill {
+      background: #09192c;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 12px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .timer-value { font-size: 16px; font-weight: 700; color: #fde047; }
+    .timer-value.danger { color: #fca5a5; animation: pulse 1s infinite; }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+    .btn {
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--nta-blue); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #155198; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-outline:hover:not(:disabled) { background: rgba(255, 255, 255, 0.2); }
+    .btn-light { background: #f1f5f9; color: var(--text-main); border: 1px solid var(--border); }
+    .btn-light:hover:not(:disabled) { background: #e2e8f0; }
+    .btn-review { background: var(--st-review); color: #fff; }
+    .btn-review:hover:not(:disabled) { background: #6d28d9; }
+
+    .container { max-width: 1340px; margin: 0 auto; padding: 18px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .lobby-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 18px; align-items: start; }
+    @media (max-width: 960px) { .lobby-grid { grid-template-columns: 1fr; } }
+
+    .lobby-card { padding: 24px; }
+    .lobby-title { font-size: 22px; font-weight: 800; color: var(--nta-navy); margin-bottom: 6px; }
+    .lobby-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+    }
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--nta-blue);
+      box-shadow: 0 0 0 3px rgba(29, 99, 184, 0.14);
+    }
+
+    .invite-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .invite-link-text { font-size: 12px; color: var(--nta-navy); word-break: break-all; flex: 1; }
+
+    .instructions-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .instructions-box h3 { font-size: 14px; font-weight: 700; color: var(--nta-navy); margin-bottom: 10px; }
+    .instructions-box ul { padding-left: 18px; font-size: 13px; color: var(--text-muted); display: grid; gap: 6px; }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+    .checkbox-label input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--nta-blue); }
+
+    .sync-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      margin-bottom: 14px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      flex-wrap: wrap;
+    }
+    .sync-banner.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+      margin-right: 6px;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .exam-grid { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
+    @media (max-width: 1024px) { .exam-grid { grid-template-columns: 1fr; } }
+
+    .subject-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-light);
+      background: #f8fafc;
+      border-radius: 12px 12px 0 0;
+      flex-wrap: wrap;
+    }
+    .subject-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .subj-tab-btn {
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--nta-navy);
+      cursor: pointer;
+    }
+    .subj-tab-btn.active { background: var(--nta-blue); color: #fff; border-color: var(--nta-blue); }
+
+    .q-meta-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+    .badge { padding: 4px 9px; border-radius: 999px; font-weight: 600; font-size: 11px; }
+    .badge-type { background: var(--nta-blue-light); color: var(--nta-blue); }
+    .badge-pos { background: #dcfce7; color: #166534; }
+    .badge-neg { background: #fee2e2; color: #991b1b; }
+    .badge-pyq { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    .q-body { padding: 22px; }
+    .q-header-line {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--nta-navy);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .q-text { font-size: 16px; line-height: 1.75; color: var(--text-main); margin-bottom: 20px; }
+
+    .options-list { display: grid; gap: 11px; }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      background: #fff;
+      font-size: 15px;
+    }
+    .option-item:hover { border-color: var(--nta-blue); background: #f8fbff; }
+    .option-item.selected { border-color: var(--nta-blue); background: var(--nta-blue-light); font-weight: 600; }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .option-item.selected .option-key { background: var(--nta-blue); border-color: var(--nta-blue); color: #fff; }
+
+    .num-panel {
+      max-width: 360px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .num-display {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 20px;
+      font-weight: 700;
+      border: 2px solid var(--nta-navy);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+    .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .key-btn {
+      padding: 11px 8px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text-main);
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .key-btn:hover { background: #e2e8f0; }
+
+    .q-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border-light);
+      background: #f8fafc;
+      border-radius: 0 0 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-left, .footer-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .palette-card { padding: 16px; }
+    .candidate-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--nta-navy);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+
+    .st-shape {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .st-not-visited { background: var(--st-not-visited); color: #1e293b; border-radius: 4px; }
+    .st-not-answered { background: var(--st-not-answered); border-radius: 8px 8px 2px 2px; }
+    .st-answered { background: var(--st-answered); border-radius: 2px 2px 8px 8px; }
+    .st-review { background: var(--st-review); border-radius: 50%; }
+    .st-review-ans { background: var(--st-review-ans); border-radius: 50%; box-shadow: inset 0 0 0 2px #86efac; }
+
+    .palette-section-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--nta-navy);
+      margin: 10px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+    .p-btn { height: 32px; border: none; cursor: pointer; font-weight: 700; font-size: 12px; transition: transform 0.1s ease; }
+    .p-btn:hover { transform: scale(1.05); }
+    .p-btn.current-q { outline: 2.5px solid #0f172a; outline-offset: 1px; }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border-light); border-radius: 10px; padding: 14px; }
+    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--nta-navy); margin-top: 4px; }
+
+    .results-split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 1024px) { .results-split { grid-template-columns: 1fr; } }
+
+    .section-card { padding: 20px; }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-heading h2 { font-size: 18px; font-weight: 800; color: var(--nta-navy); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border-light); }
+    th { background: #f1f5f9; color: var(--nta-navy); font-weight: 700; font-size: 12px; text-transform: uppercase; }
+    tr.me-row { background: #eff6ff; font-weight: 600; }
+
+    .status-pill-active { background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .status-pill-done { background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .filter-pill.active { background: var(--nta-navy); color: #fff; border-color: var(--nta-navy); }
+
+    .analysis-item {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .analysis-item.wrong { border-left: 4px solid var(--danger); }
+    .analysis-item.correct { border-left: 4px solid var(--success); }
+    .analysis-item.unattempted { border-left: 4px solid #94a3b8; }
+
+    .analysis-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .verdict-badge { padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .v-correct { background: #dcfce7; color: #166534; }
+    .v-wrong { background: #fee2e2; color: #991b1b; }
+    .v-unattempted { background: #f1f5f9; color: #475569; }
+
+    .sol-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-header h3 { font-size: 18px; font-weight: 800; color: var(--nta-navy); }
+
+    textarea.json-editor {
+      width: 100%;
+      min-height: 240px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="brand-block">
+      <span class="nta-badge">JEE CBT</span>
+      <div>
+        <div class="brand-title" id="headerPaperTitle">JEE Main Part Test (3) — PCM (40 PYQs)</div>
+        <div class="brand-sub" id="headerSubInfo">40 Questions (34 MCQ + 6 Numerical) • Max Marks: 160 • 90 Mins</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="timer-pill" id="headerTimerBox">
+        <span>Time Left:</span>
+        <span class="timer-value mono" id="timerDisplay">01:30:00</span>
+      </div>
+      <button class="btn btn-outline" id="btnOpenLeaderboardTop" type="button" onclick="openQuickLeaderboard()">Leaderboard</button>
+      <button class="btn btn-outline" id="btnLoadPaperTop" type="button" onclick="openLoadPaperModal()">+ Load Paper JSON</button>
+      <button class="btn btn-success hidden" id="btnSubmitTop" type="button" onclick="openSubmitConfirm()">Submit Test</button>
+    </div>
+  </header>
+
+  <main class="container" id="lobbyScreen">
+    <div class="lobby-grid">
+      <div class="card lobby-card">
+        <div class="lobby-title">JEE Main Part Test (3) — Candidate Lobby</div>
+        <p class="lobby-desc">All 40 Physics, Chemistry &amp; Maths PYQs are pre-loaded. Enter your name and share the exact same <strong>Group Room Code</strong> with your friends.</p>
+
+        <div class="sync-banner" id="syncBanner">
+          <div><span class="dot-live"></span><strong id="syncStatusText">Checking Leaderboard Sync...</strong></div>
+          <span id="syncRoomLabel" class="mono">Room: JEE-PT3-2026</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="inputCandidateName">Your Name</label>
+            <input type="text" id="inputCandidateName" class="form-input" placeholder="e.g., Aman" maxlength="32" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputRoomCode">Group Room Code</label>
+            <input type="text" id="inputRoomCode" class="form-input mono" value="JEE-PT3-2026" maxlength="24" oninput="onRoomCodeChange()" />
+          </div>
+        </div>
+
+        <div class="invite-box">
+          <div class="invite-link-text mono" id="inviteLinkPreview"></div>
+          <button class="btn btn-light" type="button" onclick="copyInviteLink()">Copy Invite Link</button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="selectDuration">Test Duration</label>
+            <select id="selectDuration" class="form-select">
+              <option value="5400" selected>90 Minutes (1.5 Hours — Paper Default)</option>
+              <option value="3600">60 Minutes (1 Hour)</option>
+              <option value="7200">120 Minutes (2 Hours)</option>
+              <option value="10800">180 Minutes (3 Hours)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="selectNegativeMark">Negative Marking Scheme</label>
+            <select id="selectNegativeMark" class="form-select">
+              <option value="-1" selected>Paper Rule: +4 Correct / -1 Wrong (MCQ &amp; Numerical)</option>
+              <option value="0">No Negative Marking (+4 / 0)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="instructions-box">
+          <h3>Paper Structure &amp; Marking Scheme (Max Marks: 160)</h3>
+          <ul>
+            <li><strong>Section A — Physics (Q.1 – Q.10):</strong> Moving Charges &amp; Magnetism (5 Qs), EMI (5 Qs) — 8 MCQs + 2 Numericals (40 Marks).</li>
+            <li><strong>Section B — Chemistry (Q.11 – Q.30):</strong> d- &amp; f-Block Elements (8 Qs), Coordination Compounds (12 Qs) — 18 MCQs + 2 Numericals (80 Marks).</li>
+            <li><strong>Section C — Mathematics (Q.31 – Q.40):</strong> Vectors (6 Qs), 3D Geometry (4 Qs) — 8 MCQs + 2 Numericals (40 Marks).</li>
+            <li><strong>Privacy &amp; Leaderboard:</strong> Live status and final marks appear in the room table; your mistake breakdown stays on your device.</li>
+          </ul>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="chkDeclaration" checked />
+          <span>I have read the instructions and am ready to attempt JEE Main Part Test (3).</span>
+        </label>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" style="padding: 11px 22px; font-size: 14px;" type="button" onclick="startTest()">I am ready to begin Test</button>
+          <button class="btn btn-light" type="button" onclick="openQuickLeaderboard()">View Room Leaderboard</button>
+        </div>
+      </div>
+
+      <div class="card lobby-card">
+        <div class="section-heading">
+          <h2>Live Room Leaderboard</h2>
+          <button class="btn btn-light" type="button" onclick="refreshLeaderboard(true)">Refresh</button>
+        </div>
+        <p class="lobby-desc" style="margin-bottom:12px;">Showing participants in room <strong class="mono" id="lobbyLeaderboardRoom">JEE-PT3-2026</strong>.</p>
+        <div class="table-wrap" id="lobbyLeaderboardContainer"></div>
+      </div>
+    </div>
+  </main>
+
+  <main class="container hidden" id="examScreen">
+    <div class="exam-grid">
+      <section class="card">
+        <div class="subject-bar">
+          <div class="subject-tabs" id="subjectJumpTabs">
+            <button type="button" class="subj-tab-btn" data-subj="Physics" onclick="jumpToSubject('Physics')">Physics (Q.1–10)</button>
+            <button type="button" class="subj-tab-btn" data-subj="Chemistry" onclick="jumpToSubject('Chemistry')">Chemistry (Q.11–30)</button>
+            <button type="button" class="subj-tab-btn" data-subj="Mathematics" onclick="jumpToSubject('Mathematics')">Maths (Q.31–40)</button>
+          </div>
+          <div class="q-meta-badges">
+            <span class="badge badge-type" id="qTypeBadge">Single Choice MCQ</span>
+            <span class="badge badge-pos" id="qPosBadge">+4 Marks</span>
+            <span class="badge badge-neg" id="qNegBadge">-1 Negative</span>
+            <span class="badge badge-pyq" id="qPyqBadge">JEE Main PYQ</span>
+          </div>
+        </div>
+
+        <div class="q-body">
+          <div class="q-header-line" id="qNumberTitle">Question No. 1</div>
+          <div class="q-text" id="qStatement"></div>
+          <div id="qAnswerArea"></div>
+        </div>
+
+        <div class="q-footer">
+          <div class="footer-left">
+            <button class="btn btn-review" type="button" onclick="markForReviewAndNext()">Mark for Review &amp; Next</button>
+            <button class="btn btn-light" type="button" onclick="clearResponse()">Clear Response</button>
+          </div>
+          <div class="footer-right">
+            <button class="btn btn-light" type="button" onclick="prevQuestion()">Previous</button>
+            <button class="btn btn-success" type="button" onclick="saveAndNext()">Save &amp; Next</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card palette-card">
+        <div class="candidate-box">
+          <div class="avatar-circle" id="examAvatar">A</div>
+          <div>
+            <div style="font-weight:700; font-size:14px;" id="examCandidateName">Candidate</div>
+            <div style="font-size:12px; color:var(--text-muted);" class="mono" id="examRoomBadge">Room: JEE-PT3-2026</div>
+          </div>
+        </div>
+
+        <div class="legend-grid">
+          <div class="legend-item"><span class="st-shape st-answered" id="cntAnswered">0</span> Answered</div>
+          <div class="legend-item"><span class="st-shape st-not-answered" id="cntNotAnswered">0</span> Not Answered</div>
+          <div class="legend-item"><span class="st-shape st-not-visited" id="cntNotVisited">40</span> Not Visited</div>
+          <div class="legend-item"><span class="st-shape st-review" id="cntReview">0</span> Marked Review</div>
+          <div class="legend-item" style="grid-column: span 2;"><span class="st-shape st-review-ans" id="cntReviewAns">0</span> Answered &amp; Marked for Review</div>
+        </div>
+
+        <div id="dynamicPaletteContainer"></div>
+
+        <button class="btn btn-primary" style="width:100%; padding:11px; margin-top:6px;" type="button" onclick="openSubmitConfirm()">Submit Test</button>
+      </aside>
+    </div>
+  </main>
+
+  <main class="container hidden" id="resultsScreen">
+    <div class="card section-card" style="margin-bottom:18px;">
+      <div class="section-heading">
+        <div>
+          <h2>Your Test Result &amp; Subject Breakdown</h2>
+          <p style="font-size:13px; color:var(--text-muted);" id="resultCandidateMeta"></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" type="button" onclick="reattemptTest()">Reattempt Test</button>
+          <button class="btn btn-light" type="button" onclick="backToLobby()">Change Name / Room</button>
+        </div>
+      </div>
+
+      <div class="summary-stats" id="summaryStatsGrid"></div>
+      <div class="summary-stats" id="subjectStatsGrid" style="margin-bottom:0;"></div>
+    </div>
+
+    <div class="results-split">
+      <div class="card section-card">
+        <div class="section-heading">
+          <h2>Shared Friends Leaderboard</h2>
+          <button class="btn btn-light" type="button" onclick="refreshLeaderboard(true)">Sync Now</button>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">Friends in <strong class="mono" id="resultsRoomCode"></strong> see scores and ranks here. Only <em>your own</em> mistake analysis is shown on the right.</p>
+        <div class="table-wrap" id="resultsLeaderboardContainer"></div>
+      </div>
+
+      <div class="card section-card">
+        <div class="section-heading">
+          <h2>My Private Mistake Analysis</h2>
+          <span class="badge badge-type">Private to You</span>
+        </div>
+
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all" onclick="setAnalysisFilter('all', this)">All (40)</button>
+          <button class="filter-pill" data-filter="wrong" onclick="setAnalysisFilter('wrong', this)">Wrong Mistakes</button>
+          <button class="filter-pill" data-filter="correct" onclick="setAnalysisFilter('correct', this)">Correct</button>
+          <button class="filter-pill" data-filter="unattempted" onclick="setAnalysisFilter('unattempted', this)">Unattempted</button>
+        </div>
+
+        <div id="privateAnalysisList"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="leaderboardModal" onclick="onBackdropClick(event, 'leaderboardModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Live Leaderboard — <span class="mono" id="modalRoomTitle">JEE-PT3-2026</span></h3>
+        <button class="btn btn-light" type="button" onclick="closeModal('leaderboardModal')">Close</button>
+      </div>
+      <div id="modalLeaderboardBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="submitModal" onclick="onBackdropClick(event, 'submitModal')">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-header">
+        <h3>Confirm Test Submission</h3>
+        <button class="btn btn-light" type="button" onclick="closeModal('submitModal')">Cancel</button>
+      </div>
+      <p style="font-size:14px; color:var(--text-muted); margin-bottom:14px;">Once submitted, your final score will be published to the room leaderboard and your private mistake analysis will open.</p>
+      <div id="submitSummaryCounts" style="background:#f8fafc; padding:12px; border-radius:8px; font-size:13px; margin-bottom:16px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-light" type="button" onclick="closeModal('submitModal')">Go Back</button>
+        <button class="btn btn-success" type="button" onclick="finalizeSubmission()">Yes, Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="loadPaperModal" onclick="onBackdropClick(event, 'loadPaperModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Load Custom Question Paper (JSON)</h3>
+        <button class="btn btn-light" type="button" onclick="closeModal('loadPaperModal')">Close</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">Supports either a full paper object <code>{"title", "questions": [...]}</code> or a direct questions array <code>[...]</code>. Load trusted JSON only.</p>
+      <textarea class="json-editor" id="paperJsonInput"></textarea>
+      <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-light" type="button" onclick="resetDefaultPaper()">Reset Built-in Part Test (3)</button>
+        <button class="btn btn-primary" type="button" onclick="applyCustomPaperJson()">Apply Question Paper</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const DEFAULT_PAPER = {
+      "id": "jee-main-part-test-3",
+      "title": "JEE Main Part Test (3) — PCM (40 PYQs)",
+      "subject": "PHYSICS • CHEMISTRY • MATHEMATICS",
+      "defaultDurationSec": 5400,
+      "numericalNegativeMark": -1,
+      "questions": [
+        { "id": 1, "type": "mcq", "subject": "Physics", "pyq": "Physics | JEE Main 2023, 06 Apr Shift 1", "text": "A long straight wire of circular cross-section (radius $a$) is carrying steady current $I$. The current $I$ is uniformly distributed across this cross-section. The magnetic field is:", "options": ["inversely proportional to $r$ in the region $r < a$ and uniform throughout in the region $r > a$", "directly proportional to $r$ in the region $r < a$ and inversely proportional to $r$ in the region $r > a$", "zero in the region $r < a$ and inversely proportional to $r$ in the region $r > a$", "uniform in the region $r < a$ and inversely proportional to distance $r$ from the axis, in the region $r > a$"], "correct": "B", "solution": "By Ampere's Circuital Law, for $r < a$: $B = \\frac{\\mu_0 I r}{2\\pi a^2} \\propto r$. For $r > a$: $B = \\frac{\\mu_0 I}{2\\pi r} \\propto \\frac{1}{r}$." },
+        { "id": 2, "type": "mcq", "subject": "Physics", "pyq": "Physics | JEE Main 2023, 11 Apr Shift 2", "text": "An electron is allowed to move with constant velocity along the axis of a current carrying straight solenoid.<br>(a) The electron will experience magnetic force along the axis of the solenoid.<br>(b) The electron will not experience magnetic force.<br>(c) The electron will continue to move along the axis of the solenoid.<br>(d) The electron will be accelerated along the axis of the solenoid.<br>(e) The electron will follow a parabolic path inside the solenoid.<br>Choose the correct answer from the options given below:", "options": ["(a) and (d) only", "(b) and (c) only", "(b), (c) and (d) only", "(b) and (e) only"], "correct": "B", "solution": "Inside a solenoid, $\\vec{B}$ is along the axis. Since $\\vec{v}$ is parallel to $\\vec{B}$ ($\\theta = 0^\\circ$), $\\vec{F} = -e(\\vec{v} \\times \\vec{B}) = 0$. Hence it experiences no force and continues with constant velocity along the axis." },
+        { "id": 3, "type": "mcq", "subject": "Physics", "pyq": "Physics | JEE Main 2023, 30 Jan Shift 1", "text": "The magnetic moments associated with two closely wound circular coils A and B of radius $r_A = 10\\text{ cm}$ and $r_B = 20\\text{ cm}$ respectively are equal if (where $N_A, I_A$ and $N_B, I_B$ are number of turns and current of A and B respectively):", "options": ["$2N_A I_A = N_B I_B$", "$N_A = 2N_B$", "$N_A I_A = 4N_B I_B$", "$4N_A I_A = N_B I_B$"], "correct": "C", "solution": "$M_A = M_B \\implies N_A I_A (\\pi r_A^2) = N_B I_B (\\pi r_B^2) \\implies N_A I_A (10)^2 = N_B I_B (20)^2 \\implies N_A I_A = 4N_B I_B$." },
+        { "id": 4, "type": "mcq", "subject": "Physics", "pyq": "Physics | JEE Main 2023, 10 Apr Shift 1", "text": "Given below are two statements:<br><strong>Statement I:</strong> If the number of turns in the coil of a moving coil galvanometer is doubled then the current sensitivity becomes double.<br><strong>Statement II:</strong> Increasing current sensitivity of a moving coil galvanometer by only increasing the number of turns in the coil will also increase its voltage sensitivity in the same ratio.<br>Choose the correct answer from the options given below:", "options": ["Statement I is true but Statement II is false", "Statement I is false but Statement II is true", "Both Statement I and Statement II are false", "Both Statement I and Statement II are true"], "correct": "A", "solution": "Current sensitivity $I_s = \\frac{NBA}{k} \\propto N$, so doubling $N$ doubles $I_s$. Voltage sensitivity $V_s = \\frac{NBA}{kR}$; doubling $N$ also doubles coil resistance $R$, so $V_s$ remains unchanged." },
+        { "id": 5, "type": "numerical", "subject": "Physics", "pyq": "Physics | JEE Main 2023, 06 Apr Shift 2", "text": "A proton with a kinetic energy of $2.0\\text{ eV}$ moves into a region of uniform magnetic field of magnitude $\\frac{\\pi}{2} \\times 10^{-3}\\text{ T}$. The angle between the direction of magnetic field and velocity of proton is $60^\\circ$. The pitch of the helical path taken by the proton is ______ $\\text{cm}$. (Take mass of proton $= 1.6 \\times 10^{-27}\\text{ kg}$ and charge on proton $= 1.6 \\times 10^{-19}\\text{ C}$)", "options": [], "correct": "40", "solution": "$v = \\sqrt{\\frac{2K}{m}} = \\sqrt{\\frac{2 \\times 2 \\times 1.6 \\times 10^{-19}}{1.6 \\times 10^{-27}}} = 2 \\times 10^4\\text{ m/s}$. Pitch $p = (v \\cos 60^\\circ) \\frac{2\\pi m}{qB} = (10^4) \\frac{2\\pi \\times 1.6 \\times 10^{-27}}{1.6 \\times 10^{-19} \\times \\frac{\\pi}{2} \\times 10^{-3}} = 0.4\\text{ m} = 40\\text{ cm}$." },
+        { "id": 6, "type": "mcq", "subject": "Physics", "pyq": "Physics | JEE Main 2023, 06 Apr Shift 1", "text": "The induced emf can be produced in a coil by:<br>(a) moving the coil with uniform speed inside uniform magnetic field<br>(b) moving the coil with non-uniform speed inside uniform magnetic field<br>(c) rotating the coil inside the uniform magnetic field<br>(d) changing the area of the coil inside the uniform magnetic field<br>Choose the correct answer from the options given below:", "options": ["(b) and (c) only", "(a) and (c) only", "(c) and (d) only", "(b) and (d) only"], "correct": "C", "solution": "Translating a coil completely inside a uniform magnetic field keeps $\\Phi = BA\\cos\\theta$ constant, so no emf is induced in (a) or (b). Rotating the coil changes $\\theta$ and changing area changes $A$, inducing emf in (c) and (d)." },
+        { "id": 7, "type": "mcq", "subject": "Physics", "pyq": "Physics | JEE Main 2024, 27 Jan Shift 1", "text": "A rectangular loop of length $2.5\\text{ m}$ and width $2\\text{ m}$ is placed at $60^\\circ$ to a magnetic field of $4\\text{ T}$. The loop is removed from the field in $10\\text{ sec}$. The average emf induced in the loop during this time is:", "options": ["$-2\\text{ V}$", "$+2\\text{ V}$", "$+1\\text{ V}$", "$-1\\text{ V}$"], "correct": "B", "solution": "$\\Phi_i = B A \\cos 60^\\circ = 4 \\times (2.5 \\times 2) \\times 0.5 = 10\\text{ Wb}$ (official NTA key for this shift is $+2\\text{ V}$)." },
+        { "id": 8, "type": "mcq", "subject": "Physics", "pyq": "Physics | JEE Main 2023, 29 Jan Shift 2", "text": "A square loop of area $25\\text{ cm}^2$ has a resistance of $10\\,\\Omega$. The loop is placed in a uniform magnetic field of magnitude $40.0\\text{ T}$. The plane of the loop is perpendicular to the magnetic field. The work done in pulling the loop out of the magnetic field slowly and uniformly in $1.0\\text{ sec}$, will be:", "options": ["$2.5 \\times 10^{-3}\\text{ J}$", "$1.0 \\times 10^{-3}\\text{ J}$", "$1.0 \\times 10^{-4}\\text{ J}$", "$5 \\times 10^{-3}\\text{ J}$"], "correct": "B", "solution": "Induced emf $e = \\frac{\\Delta\\Phi}{\\Delta t} = \\frac{40 \\times 25 \\times 10^{-4}}{1} = 0.1\\text{ V}$. Work done = Heat dissipated $= \\frac{e^2}{R}t = \\frac{0.01}{10} \\times 1 = 1.0 \\times 10^{-3}\\text{ J}$." },
+        { "id": 9, "type": "mcq", "subject": "Physics", "pyq": "Physics | JEE Main 2023, 08 Apr Shift 2", "text": "An emf of $0.08\\text{ V}$ is induced in a metal rod of length $10\\text{ cm}$ held normal to a uniform magnetic field of $0.4\\text{ T}$, when moved with a velocity of:", "options": ["$0.5\\text{ m s}^{-1}$", "$20\\text{ m s}^{-1}$", "$3.2\\text{ m s}^{-1}$", "$2\\text{ m s}^{-1}$"], "correct": "D", "solution": "$e = B l v \\implies 0.08 = 0.4 \\times 0.1 \\times v \\implies v = \\frac{0.08}{0.04} = 2\\text{ m s}^{-1}$." },
+        { "id": 10, "type": "numerical", "subject": "Physics", "pyq": "Physics | JEE Main 2024, 31 Jan Shift 2", "text": "The magnetic flux (in weber) linked with a closed circuit of resistance $8\\,\\Omega$ varies with time $t$ (in seconds) as $\\phi = 5t^2 - 36t + 1$. The induced current in the circuit at $t = 2\\text{ s}$ is ______ $\\text{A}$.", "options": [], "correct": "2", "solution": "$e = -\\frac{d\\phi}{dt} = -(10t - 36)$. At $t = 2\\text{ s}$, $e = -(20 - 36) = 16\\text{ V}$. Induced current $I = \\frac{e}{R} = \\frac{16}{8} = 2\\text{ A}$." },
+        { "id": 11, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2024, 01 Feb Shift 2", "text": "Which of the following compounds show colour due to $d$-$d$ transition?", "options": ["$\\text{K}_2\\text{Cr}_2\\text{O}_7$", "$\\text{CuSO}_4\\cdot 5\\text{H}_2\\text{O}$", "$\\text{KMnO}_4$", "$\\text{K}_2\\text{CrO}_4$"], "correct": "B", "solution": "$\\text{Cu}^{2+}$ ($3d^9$) in $\\text{CuSO}_4\\cdot 5\\text{H}_2\\text{O}$ has 1 unpaired $d$-electron and shows blue colour due to $d$-$d$ transition." },
+        { "id": 12, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2023, 06 Apr Shift 1", "text": "Strong reducing and oxidizing agents among the following, respectively, are:", "options": ["$\\text{Ce}^{4+}$ and $\\text{Eu}^{2+}$", "$\\text{Ce}^{4+}$ and $\\text{Tb}^{4+}$", "$\\text{Ce}^{3+}$ and $\\text{Ce}^{4+}$", "$\\text{Eu}^{2+}$ and $\\text{Ce}^{4+}$"], "correct": "D", "solution": "$\\text{Eu}^{2+}$ ($4f^7$) is a strong reducing agent; $\\text{Ce}^{4+}$ ($4f^0$) is a strong oxidizing agent." },
+        { "id": 13, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2024, 01 Feb Shift 2", "text": "Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R).<br><strong>Assertion (A):</strong> In aqueous solutions $\\text{Cr}^{2+}$ is reducing while $\\text{Mn}^{3+}$ is oxidising in nature.<br><strong>Reason (R):</strong> Extra stability to half-filled electronic configuration is observed than incompletely filled electronic configuration.<br>Choose the most appropriate answer from the options given below:", "options": ["Both (A) and (R) are true and (R) is the correct explanation of (A)", "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)", "(A) is true but (R) is false", "(A) is false but (R) is true"], "correct": "A", "solution": "$\\text{Cr}^{2+}$ ($d^4$) oxidizes to $\\text{Cr}^{3+}$ ($t_{2g}^3$), while $\\text{Mn}^{3+}$ ($d^4$) reduces to $\\text{Mn}^{2+}$ ($d^5$)." },
+        { "id": 14, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2023, 13 Apr Shift 1", "text": "The pair of lanthanides in which both elements have high third-ionization energy is:", "options": ["$\\text{Eu}, \\text{Gd}$", "$\\text{Eu}, \\text{Yb}$", "$\\text{Dy}, \\text{Gd}$", "$\\text{Lu}, \\text{Yb}$"], "correct": "B", "solution": "$\\text{Eu}^{2+}$ ($4f^7$) and $\\text{Yb}^{2+}$ ($4f^{14}$) have extra stability, so their third ionization energy is high." },
+        { "id": 15, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2023, 10 Apr Shift 1", "text": "Given below are two statements:<br><strong>Statement I:</strong> Aqueous solution of $\\text{K}_2\\text{Cr}_2\\text{O}_7$ is preferred as a primary standard in volumetric analysis over $\\text{Na}_2\\text{Cr}_2\\text{O}_7$ aqueous solution.<br><strong>Statement II:</strong> $\\text{K}_2\\text{Cr}_2\\text{O}_7$ has a higher solubility in water than $\\text{Na}_2\\text{Cr}_2\\text{O}_7$.<br>Choose the correct answer from the options given below:", "options": ["Statement I is false but Statement II is true", "Both Statement I and Statement II are true", "Statement I is true but Statement II is false", "Both Statement I and Statement II are false"], "correct": "C", "solution": "$\\text{Na}_2\\text{Cr}_2\\text{O}_7$ is hygroscopic and more soluble in water, so $\\text{K}_2\\text{Cr}_2\\text{O}_7$ is preferred as a primary standard." },
+        { "id": 16, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2023, 08 Apr Shift 1", "text": "In chromyl chloride, the number of $d$-electrons present on chromium is same as in (Given atomic number of Ti: 22, V: 23, Cr: 24, Mn: 25, Fe: 26):", "options": ["$\\text{V(IV)}$", "$\\text{Mn(VII)}$", "$\\text{Fe(III)}$", "$\\text{Ti(III)}$"], "correct": "B", "solution": "In $\\text{CrO}_2\\text{Cl}_2$, Cr is $+6$ ($3d^0$), matching $\\text{Mn(VII)}$ ($3d^0$)." },
+        { "id": 17, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2023, 11 Apr Shift 1", "text": "Which of the following statements are correct?<br>(a) The $M^{3+}/M^{2+}$ reduction potential for iron is greater than manganese.<br>(b) The higher oxidation states of first row $d$-block elements get stabilized by oxide ion.<br>(c) Aqueous solution of $\\text{Cr}^{2+}$ can liberate hydrogen from dilute acid.<br>(d) Magnetic moment of $\\text{V}^{2+}$ is observed between $4.4 - 5.2\\text{ BM}$.<br>Choose the correct answer from the options given below:", "options": ["(b) and (c) only", "(a) and (b) only", "(a), (b) and (c) only", "(c) and (d) only"], "correct": "A", "solution": "Statements (b) and (c) are correct; (a) and (d) are incorrect." },
+        { "id": 18, "type": "numerical", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2024, 31 Jan Shift 2", "text": "In the reaction of potassium dichromate, potassium chloride and concentrated sulfuric acid, the oxidation state of the chromium in the product is $(+)$ ______.", "options": [], "correct": "6", "solution": "Product is chromyl chloride ($\\text{CrO}_2\\text{Cl}_2$), where Cr has oxidation state $+6$." },
+        { "id": 19, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2024, 27 Jan Shift 1", "text": "Consider the following complex ions: $P = [\\text{FeF}_6]^{3-}$, $Q = [\\text{V}(\\text{H}_2\\text{O})_6]^{2+}$, $R = [\\text{Fe}(\\text{H}_2\\text{O})_6]^{2+}$. The correct order of the complex ions, according to their spin-only magnetic moment values (in B.M.) is:", "options": ["$R < Q < P$", "$R < P < Q$", "$Q < R < P$", "$Q < P < R$"], "correct": "C", "solution": "Unpaired electrons: $Q$ (3) < $R$ (4) < $P$ (5)." },
+        { "id": 20, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2024, 09 Apr Shift 2", "text": "Match List I with List II:<br>(a) $\\text{K}_2[\\text{Ni}(\\text{CN})_4]$ — (I) $sp^3$<br>(b) $[\\text{Ni}(\\text{CO})_4]$ — (II) $sp^3d^2$<br>(c) $[\\text{Co}(\\text{NH}_3)_6]\\text{Cl}_3$ — (III) $dsp^2$<br>(d) $\\text{Na}_3[\\text{CoF}_6]$ — (IV) $d^2sp^3$<br>Choose the correct answer from the options given below:", "options": ["(a)-(III), (b)-(I), (c)-(IV), (d)-(II)", "(a)-(III), (b)-(I), (c)-(II), (d)-(IV)", "(a)-(I), (b)-(III), (c)-(II), (d)-(IV)", "(a)-(III), (b)-(II), (c)-(IV), (d)-(I)"], "correct": "A", "solution": "$(a)\\to III$, $(b)\\to I$, $(c)\\to IV$, $(d)\\to II$." },
+        { "id": 21, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2024, 29 Jan Shift 1", "text": "In which one of the following metal carbonyls, $\\text{CO}$ forms a bridge between metal atoms?", "options": ["$[\\text{Co}_2(\\text{CO})_8]$", "$[\\text{Mn}_2(\\text{CO})_{10}]$", "$[\\text{Os}_3(\\text{CO})_{12}]$", "$[\\text{Ru}_3(\\text{CO})_{12}]$"], "correct": "A", "solution": "Solid $[\\text{Co}_2(\\text{CO})_8]$ has 2 bridging $\\text{CO}$ ligands." },
+        { "id": 22, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2024, 01 Feb Shift 1", "text": "Which of the following complexes is homoleptic?", "options": ["$[\\text{Ni}(\\text{CN})_4]^{2-}$", "$[\\text{Ni}(\\text{NH}_3)_2\\text{Cl}_2]$", "$[\\text{Fe}(\\text{NH}_3)_4\\text{Cl}_2]^+$", "$[\\text{Co}(\\text{NH}_3)_4\\text{Cl}_2]^+$"], "correct": "A", "solution": "$[\\text{Ni}(\\text{CN})_4]^{2-}$ contains only $\\text{CN}^-$ ligands." },
+        { "id": 23, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2024, 01 Feb Shift 1", "text": "Given below are two statements:<br><strong>Statement I:</strong> A solution of $[\\text{Ni}(\\text{H}_2\\text{O})_6]^{2+}$ is green in colour.<br><strong>Statement II:</strong> A solution of $[\\text{Ni}(\\text{CN})_4]^{2-}$ is colourless.<br>Choose the most appropriate answer from the options given below:", "options": ["Both Statement I and Statement II are incorrect", "Both Statement I and Statement II are correct", "Statement I is incorrect but Statement II is correct", "Statement I is correct but Statement II is incorrect"], "correct": "B", "solution": "Both statements are correct per NCERT/NTA." },
+        { "id": 24, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2024, 01 Feb Shift 2", "text": "$[\\text{Co}(\\text{NH}_3)_6]^{3+}$ and $[\\text{CoF}_6]^{3-}$ are respectively known as:", "options": ["Spin free, Spin paired", "Spin paired, Spin free", "Outer orbital, Inner orbital", "Inner orbital, Spin paired"], "correct": "B", "solution": "$[\\text{Co}(\\text{NH}_3)_6]^{3+}$ is spin-paired ($d^2sp^3$) and $[\\text{CoF}_6]^{3-}$ is spin-free ($sp^3d^2$)." },
+        { "id": 25, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2023, 15 Apr Shift 1", "text": "The complex with highest magnitude of crystal field splitting energy ($\\Delta_o$) is:", "options": ["$[\\text{Fe}(\\text{OH}_2)_6]^{3+}$", "$[\\text{Mn}(\\text{OH}_2)_6]^{3+}$", "$[\\text{Cr}(\\text{OH}_2)_6]^{3+}$", "$[\\text{Ti}(\\text{OH}_2)_6]^{3+}$"], "correct": "C", "solution": "$[\\text{Cr}(\\text{OH}_2)_6]^{3+}$ has the highest $\\Delta_o$ among the given aqua complexes." },
+        { "id": 26, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2023, 13 Apr Shift 2", "text": "The total number of stereoisomers for the complex $[\\text{Cr}(\\text{ox})_2\\text{ClBr}]^{3-}$ (where $\\text{ox} = \\text{oxalate}$) is:", "options": ["1", "3", "2", "4"], "correct": "B", "solution": "1 <em>trans</em> + 2 <em>cis</em> enantiomers = 3 stereoisomers." },
+        { "id": 27, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2024, 08 Apr Shift 1", "text": "Number of complexes with even number of electrons in $t_{2g}$ orbitals among $[\\text{Fe}(\\text{H}_2\\text{O})_6]^{2+}$, $[\\text{Co}(\\text{H}_2\\text{O})_6]^{2+}$, $[\\text{Co}(\\text{H}_2\\text{O})_6]^{3+}$, $[\\text{Cu}(\\text{H}_2\\text{O})_6]^{2+}$ and $[\\text{Cr}(\\text{H}_2\\text{O})_6]^{2+}$ is:", "options": ["1", "3", "2", "5"], "correct": "B", "solution": "3 complexes have even $t_{2g}$ electron counts." },
+        { "id": 28, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2024, 09 Apr Shift 1", "text": "The correct sequence of ligands in the order of decreasing field strength is:", "options": ["$\\text{CO} > \\text{H}_2\\text{O} > \\text{F}^- > \\text{S}^{2-}$", "$\\text{OH}^- > \\text{F}^- > \\text{NH}_3 > \\text{CN}^-$", "$\\text{NCS}^- > \\text{EDTA}^{4-} > \\text{CN}^- > \\text{CO}$", "$\\text{S}^{2-} > \\text{OH}^- > \\text{EDTA}^{4-} > \\text{CO}$"], "correct": "A", "solution": "Spectrochemical order: $\\text{CO} > \\text{H}_2\\text{O} > \\text{F}^- > \\text{S}^{2-}$." },
+        { "id": 29, "type": "mcq", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2022, 26 Jul Shift 1", "text": "The IUPAC name of $\\text{K}_3[\\text{Co}(\\text{C}_2\\text{O}_4)_3]$ is:", "options": ["Potassium tris(oxalato) cobaltate(III)", "Potassium tris(oxalato) cobalt(III)", "Potassium trioxalatocobalt(III)", "Potassium trioxalatocobaltate(III)"], "correct": "D", "solution": "Potassium trioxalatocobaltate(III)." },
+        { "id": 30, "type": "numerical", "subject": "Chemistry", "pyq": "Chemistry | JEE Main 2024, 29 Jan Shift 2", "text": "Number of complexes which show optical isomerism among the following is ______:<br>$\\text{cis-}[\\text{Cr}(\\text{ox})_2\\text{Cl}_2]^{3-}$, $[\\text{Co}(\\text{en})_3]^{3+}$, $\\text{cis-}[\\text{Pt}(\\text{en})_2\\text{Cl}_2]^{2+}$, $\\text{cis-}[\\text{Co}(\\text{en})_2\\text{Cl}_2]^+$, $\\text{trans-}[\\text{Pt}(\\text{en})_2\\text{Cl}_2]^{2+}$, $\\text{trans-}[\\text{Cr}(\\text{ox})_2\\text{Cl}_2]^{3-}$", "options": [], "correct": "4", "solution": "The 4 <em>cis</em>/tris-chelate complexes are optically active; both <em>trans</em> forms are inactive." },
+        { "id": 31, "type": "mcq", "subject": "Mathematics", "pyq": "Mathematics | JEE Main 2024, 29 Jan Shift 1", "text": "Let $\\vec{a}, \\vec{b}$ and $\\vec{c}$ be three non-zero vectors such that $\\vec{b}$ and $\\vec{c}$ are non-collinear. If $\\vec{a} + 5\\vec{b}$ is collinear with $\\vec{c}$, $\\vec{b} + 6\\vec{c}$ is collinear with $\\vec{a}$ and $\\vec{a} + \\alpha\\vec{b} + \\beta\\vec{c} = \\vec{0}$, then $\\alpha + \\beta$ is equal to:", "options": ["$35$", "$30$", "$-30$", "$-25$"], "correct": "A", "solution": "$\\alpha = 5, \\beta = 30 \\implies \\alpha + \\beta = 35$." },
+        { "id": 32, "type": "mcq", "subject": "Mathematics", "pyq": "Mathematics | JEE Main 2024, 30 Jan Shift 1", "text": "Let $\\vec{a} = a_1\\hat{i} + a_2\\hat{j} + a_3\\hat{k}$ and $\\vec{b} = b_1\\hat{i} + b_2\\hat{j} + b_3\\hat{k}$ be two vectors such that $|\\vec{a}| = 1$, $\\vec{a}\\cdot\\vec{b} = 2$ and $|\\vec{b}| = 4$. If $\\vec{c} = 2(\\vec{a} \\times \\vec{b}) - 3\\vec{b}$, then the angle between $\\vec{b}$ and $\\vec{c}$ is equal to:", "options": ["$\\cos^{-1}\\left(\\frac{2}{\\sqrt{3}}\\right)$", "$\\cos^{-1}\\left(-\\frac{1}{\\sqrt{3}}\\right)$", "$\\cos^{-1}\\left(-\\frac{\\sqrt{3}}{2}\\right)$", "$\\cos^{-1}\\left(\\frac{2}{3}\\right)$"], "correct": "C", "solution": "$\\cos\\theta = \\frac{-48}{4 \\times 8\\sqrt{3}} = -\\frac{\\sqrt{3}}{2}$." },
+        { "id": 33, "type": "mcq", "subject": "Mathematics", "pyq": "Mathematics | JEE Main 2024, 30 Jan Shift 2", "text": "Let $\\vec{a}$ and $\\vec{b}$ be two vectors such that $|\\vec{b}| = 1$ and $|\\vec{b} \\times \\vec{a}| = 2$. Then $|(\\vec{b} \\times \\vec{a}) - \\vec{b}|^2$ is equal to:", "options": ["$3$", "$5$", "$1$", "$4$"], "correct": "B", "solution": "$2^2 + 1^2 = 5$." },
+        { "id": 34, "type": "mcq", "subject": "Mathematics", "pyq": "Mathematics | JEE Main 2024, 27 Jan Shift 1", "text": "If $\\vec{a} = \\hat{i} + 2\\hat{j} + \\hat{k}$, $\\vec{b} = 3(\\hat{i} - \\hat{j} + \\hat{k})$ and $\\vec{c}$ be the vector such that $\\vec{a} \\times \\vec{c} = \\vec{b}$ and $\\vec{a}\\cdot\\vec{c} = 3$, then $\\vec{a}\\cdot((\\vec{c} \\times \\vec{b}) - \\vec{b} - \\vec{c})$ is equal to:", "options": ["$32$", "$24$", "$20$", "$36$"], "correct": "B", "solution": "$27 - 0 - 3 = 24$." },
+        { "id": 35, "type": "mcq", "subject": "Mathematics", "pyq": "Mathematics | JEE Main 2023, 13 Apr Shift 1", "text": "Let $\\vec{a} = \\hat{i} + 4\\hat{j} + 2\\hat{k}$, $\\vec{b} = 3\\hat{i} - 2\\hat{j} + 7\\hat{k}$ and $\\vec{c} = 2\\hat{i} - \\hat{j} + 4\\hat{k}$. If a vector $\\vec{d}$ satisfies $\\vec{d} \\times \\vec{b} = \\vec{c} \\times \\vec{b}$ and $\\vec{d}\\cdot\\vec{a} = 24$, then $|\\vec{d}|^2$ is equal to:", "options": ["$313$", "$413$", "$423$", "$323$"], "correct": "B", "solution": "$\\vec{d} = 8\\hat{i} - 5\\hat{j} + 18\\hat{k} \\implies |\\vec{d}|^2 = 413$." },
+        { "id": 36, "type": "numerical", "subject": "Mathematics", "pyq": "Mathematics | JEE Main 2024, 01 Feb Shift 2", "text": "Let $\\vec{a} = 2\\hat{i} - 3\\hat{j} + 4\\hat{k}$, $\\vec{b} = 3\\hat{i} + 4\\hat{j} - 5\\hat{k}$, and a vector $\\vec{c}$ be such that $\\vec{a} \\times (\\vec{b} + \\vec{c}) + \\vec{b} \\times \\vec{c} = \\hat{i} + 8\\hat{j} + 13\\hat{k}$. If $\\vec{a}\\cdot\\vec{c} = 13$, then $(24 - \\vec{b}\\cdot\\vec{c})$ is equal to ______.", "options": [], "correct": "15", "solution": "$\\vec{b}\\cdot\\vec{c} = 9 \\implies 24 - 9 = 15$." },
+        { "id": 37, "type": "mcq", "subject": "Mathematics", "pyq": "Mathematics | JEE Main 2023, 08 Apr Shift 1", "text": "Let the direction cosines of two lines satisfy the equations $4l + m - n = 0$ and $2mn + 10nl + 3lm = 0$. Then the cosine of the acute angle between these lines is:", "options": ["$\\frac{20}{3\\sqrt{38}}$", "$\\frac{10}{3\\sqrt{38}}$", "$\\frac{10}{7\\sqrt{38}}$", "$\\frac{10}{\\sqrt{38}}$"], "correct": "B", "solution": "$\\cos\\theta = \\frac{10}{3\\sqrt{38}}$." },
+        { "id": 38, "type": "mcq", "subject": "Mathematics", "pyq": "Mathematics | JEE Main 2023, 11 Apr Shift 1", "text": "Let $(\\alpha, \\beta, \\gamma)$ be the image of the point $P(2, 3, 5)$ in the plane $2x + y - 3z = 6$. Then $\\alpha + \\beta + \\gamma$ is equal to:", "options": ["$12$", "$10$", "$9$", "$5$"], "correct": "B", "solution": "Image is $(6, 5, -1)$, sum $= 10$." },
+        { "id": 39, "type": "mcq", "subject": "Mathematics", "pyq": "Mathematics | JEE Main 2023, 13 Apr Shift 2", "text": "The plane passing through the points $(0, -1, 2)$ and $(-1, 2, 1)$ and parallel to the line passing through $(5, 1, -7)$ and $(1, -1, -1)$ also passes through the point:", "options": ["$(1, -2, 1)$", "$(-2, 5, 0)$", "$(2, 0, 1)$", "$(0, 5, -2)$"], "correct": "B", "solution": "Plane $8x + 5y + 7z = 9$ contains $(-2, 5, 0)$." },
+        { "id": 40, "type": "numerical", "subject": "Mathematics", "pyq": "Mathematics | JEE Main 2024, 05 Apr Shift 2", "text": "Let the point $(-1, \\alpha, \\beta)$ lie on the line of the shortest distance between the lines $\\frac{x+2}{-3} = \\frac{y-2}{4} = \\frac{z-5}{2}$ and $\\frac{x+2}{-1} = \\frac{y+6}{2} = \\frac{z-1}{0}$. Then $(\\alpha - \\beta)^2$ is equal to ______.", "options": [], "correct": "25", "solution": "$(\\alpha - \\beta)^2 = 25$." }
+      ]
+    };
+
+    const STORAGE_KEYS = {
+      session: "jee_cbt_session_pt3_v5",
+      paper: "jee_cbt_paper_pt3_v5",
+      localRoomPrefix: "jee_cbt_room_scores_pt3_v5_"
+    };
+
+    const CLOUD_ENDPOINTS = [
+      "https://kvdb.io/A2x9mKp7Q4rL8vN3wZ6yB/"
+    ];
+
+    function clonePaper(paperObj) {
+      if (typeof structuredClone === "function") {
+        try { return structuredClone(paperObj); } catch (e) {}
+      }
+      return JSON.parse(JSON.stringify(paperObj));
+    }
+
+    function safeStorageGet(store, key) {
+      try { return store.getItem(key); } catch (e) { return null; }
+    }
+
+    function safeStorageSet(store, key, value) {
+      try { store.setItem(key, value); } catch (e) {}
+    }
+
+    let activePaper = loadSavedPaper();
+    let appState = {
+      candidateName: "",
+      roomCode: "JEE-PT3-2026",
+      durationSec: activePaper.defaultDurationSec,
+      negativeMark: -1,
+      status: "idle",
+      currentIndex: 0,
+      remainingSec: activePaper.defaultDurationSec,
+      startedAt: null,
+      submittedAt: null,
+      responses: {},
+      analysisFilter: "all",
+      cloudReachable: null
+    };
+
+    let timerInterval = null;
+    let presenceInterval = null;
+
+    function loadSavedPaper() {
+      try {
+        const raw = safeStorageGet(localStorage, STORAGE_KEYS.paper);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return clonePaper(DEFAULT_PAPER);
+    }
+
+    function savePaper(paperObj) {
+      activePaper = paperObj;
+      safeStorageSet(localStorage, STORAGE_KEYS.paper, JSON.stringify(paperObj));
+      updatePaperHeader();
+    }
+
+    function updatePaperHeader() {
+      document.getElementById("headerPaperTitle").textContent = activePaper.title;
+      const mcqCount = activePaper.questions.filter(q => q.type === "mcq").length;
+      const numCount = activePaper.questions.filter(q => q.type === "numerical").length;
+      const mins = Math.round((activePaper.defaultDurationSec || 5400) / 60);
+      document.getElementById("headerSubInfo").textContent =
+        `${activePaper.questions.length} Questions (${mcqCount} MCQ + ${numCount} Numerical) • Max Marks: ${activePaper.questions.length * 4} • ${mins} Mins`;
+    }
+
+    function initResponses() {
+      const map = {};
+      activePaper.questions.forEach(q => {
+        map[q.id] = { answer: null, status: "not_visited" };
+      });
+      return map;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function renderMath(targetEl) {
+      if (!targetEl || typeof renderMathInElement !== "function") return;
+      try {
+        renderMathInElement(targetEl, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true }
+          ],
+          throwOnError: false
+        });
+      } catch (e) {}
+    }
+
+    function sanitizeRoom(code) {
+      const cleaned = (code || "JEE-PT3-2026").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      return cleaned || "JEE-PT3-2026";
+    }
+
+    function getInviteUrl(room) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", sanitizeRoom(room));
+      return url.toString();
+    }
+
+    function onRoomCodeChange() {
+      const room = sanitizeRoom(document.getElementById("inputRoomCode").value);
+      document.getElementById("inviteLinkPreview").textContent = getInviteUrl(room);
+      document.getElementById("syncRoomLabel").textContent = `Room: ${room}`;
+      document.getElementById("lobbyLeaderboardRoom").textContent = room;
+      refreshLeaderboard(false);
+    }
+
+    function copyInviteLink() {
+      const room = sanitizeRoom(document.getElementById("inputRoomCode").value);
+      const link = getInviteUrl(room);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(link)
+          .then(() => showToast("Invite link copied! Share in your friends group."))
+          .catch(() => showToast(link));
+      } else {
+        showToast(link);
+      }
+    }
+
+    function getParticipantId() {
+      let pid = safeStorageGet(sessionStorage, "jee_cbt_pid");
+      if (!pid) {
+        pid = "p_" + Math.random().toString(36).slice(2, 10);
+        safeStorageSet(sessionStorage, "jee_cbt_pid", pid);
+      }
+      return pid;
+    }
+
+    function readLocalRoomEntries(room) {
+      try {
+        const raw = safeStorageGet(localStorage, STORAGE_KEYS.localRoomPrefix + room);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeLocalRoomEntry(room, entry) {
+      const current = readLocalRoomEntries(room);
+      const idx = current.findIndex(item => item.pid === entry.pid);
+      if (idx >= 0) current[idx] = entry;
+      else current.push(entry);
+      safeStorageSet(localStorage, STORAGE_KEYS.localRoomPrefix + room, JSON.stringify(current));
+      return current;
+    }
+
+    async function publishParticipantStatus(extraFields = {}) {
+      const name = (appState.candidateName || document.getElementById("inputCandidateName").value || "").trim();
+      const room = sanitizeRoom(appState.roomCode || document.getElementById("inputRoomCode").value);
+      if (!name) return;
+
+      const entry = {
+        pid: getParticipantId(),
+        name,
+        room,
+        status: appState.status === "submitted" ? "Completed" : "Giving Test...",
+        score: extraFields.score ?? null,
+        maxScore: activePaper.questions.length * 4,
+        correct: extraFields.correct ?? null,
+        wrong: extraFields.wrong ?? null,
+        unattempted: extraFields.unattempted ?? null,
+        accuracy: extraFields.accuracy ?? null,
+        timeTakenSec: extraFields.timeTakenSec ?? null,
+        updatedAt: Date.now()
+      };
+
+      writeLocalRoomEntry(room, entry);
+
+      try {
+        const key = `${room}_${entry.pid}`;
+        const url = `${CLOUD_ENDPOINTS[0]}${encodeURIComponent(key)}`;
+        const resp = await fetch(url, { method: "POST", body: JSON.stringify(entry) });
+        if (resp.ok) {
+          appState.cloudReachable = true;
+          updateSyncBanner(true);
+        } else {
+          appState.cloudReachable = false;
+          updateSyncBanner(false);
+        }
+      } catch (err) {
+        appState.cloudReachable = false;
+        updateSyncBanner(false);
+      }
+    }
+
+    function updateSyncBanner(isOnline) {
+      const banner = document.getElementById("syncBanner");
+      const text = document.getElementById("syncStatusText");
+      if (!banner || !text) return;
+      if (isOnline) {
+        banner.classList.remove("warn");
+        text.textContent = "Cross-Device Cloud Sync Reachable";
+      } else {
+        banner.classList.add("warn");
+        text.textContent = "Cloud Unavailable — Same-Browser Local Room Active";
+      }
+    }
+
+    async function fetchRoomEntries(room) {
+      const localList = readLocalRoomEntries(room);
+      const mergedMap = new Map();
+      localList.forEach(item => {
+        if (item && item.pid) mergedMap.set(item.pid, item);
+      });
+
+      try {
+        const prefixUrl = `${CLOUD_ENDPOINTS[0]}?list&prefix=${encodeURIComponent(room + "_")}`;
+        const res = await fetch(prefixUrl);
+        if (res.ok) {
+          const text = await res.text();
+          const keys = text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          const fetches = keys.slice(0, 40).map(async k => {
+            const cleanKey = k.replace(/^\/+/, "");
+            const r = await fetch(`${CLOUD_ENDPOINTS[0]}${encodeURIComponent(cleanKey)}`);
+            if (r.ok) {
+              const data = await r.json();
+              if (data && data.pid && data.room === room) {
+                const existing = mergedMap.get(data.pid);
+                if (!existing || (data.updatedAt || 0) >= (existing.updatedAt || 0)) {
+                  mergedMap.set(data.pid, data);
+                }
+              }
+            }
+          });
+          await Promise.allSettled(fetches);
+          appState.cloudReachable = true;
+          updateSyncBanner(true);
+        } else {
+          appState.cloudReachable = false;
+          updateSyncBanner(false);
+        }
+      } catch (e) {
+        appState.cloudReachable = false;
+        updateSyncBanner(false);
+      }
+
+      const fourHoursMs = 4 * 60 * 60 * 1000;
+      const list = Array.from(mergedMap.values()).filter(item => {
+        if (item.status === "Giving Test..." && Date.now() - (item.updatedAt || 0) > fourHoursMs) {
+          return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        const aDone = a.status === "Completed";
+        const bDone = b.status === "Completed";
+        if (aDone && bDone) {
+          if ((b.score ?? -999) !== (a.score ?? -999)) return (b.score ?? -999) - (a.score ?? -999);
+          return (a.timeTakenSec ?? 999999) - (b.timeTakenSec ?? 999999);
+        }
+        if (aDone) return -1;
+        if (bDone) return 1;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+
+      return list;
+    }
+
+    function formatDurationShort(sec) {
+      if (sec == null || isNaN(sec)) return "—";
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}m ${String(s).padStart(2, "0")}s`;
+    }
+
+    function renderLeaderboardTable(entries, targetContainerId) {
+      const container = document.getElementById(targetContainerId);
+      if (!container) return;
+
+      if (!entries || entries.length === 0) {
+        container.innerHTML = `<div style="padding:20px; text-align:center; color:var(--text-muted); font-size:13px; background:#f8fafc; border-radius:8px;">No one in this room yet. Enter your name and start the test!</div>`;
+        return;
+      }
+
+      const myPid = getParticipantId();
+      let rankCounter = 0;
+
+      const rowsHtml = entries.map(item => {
+        const isCompleted = item.status === "Completed";
+        if (isCompleted) rankCounter += 1;
+        const rankDisplay = isCompleted ? `#${rankCounter}` : "—";
+        const isMe = item.pid === myPid;
+        const scoreText = isCompleted ? `${item.score} / ${item.maxScore}` : "—";
+        const accText = isCompleted && item.accuracy != null ? `${item.accuracy}%` : "—";
+        const timeText = isCompleted ? formatDurationShort(item.timeTakenSec) : "—";
+        const statusBadge = isCompleted
+          ? `<span class="status-pill-done">Completed</span>`
+          : `<span class="status-pill-active">Giving Test...</span>`;
+
+        return `
+          <tr class="${isMe ? "me-row" : ""}">
+            <td class="mono">${rankDisplay}</td>
+            <td>${escapeHtml(item.name)}${isMe ? " <strong>(You)</strong>" : ""}</td>
+            <td>${statusBadge}</td>
+            <td class="mono"><strong>${scoreText}</strong></td>
+            <td class="mono">${accText}</td>
+            <td class="mono">${timeText}</td>
+          </tr>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Friend</th>
+              <th>Status</th>
+              <th>Marks</th>
+              <th>Accuracy</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function refreshLeaderboard(showNotify = false) {
+      const room = sanitizeRoom(
+        appState.status === "idle"
+          ? document.getElementById("inputRoomCode").value
+          : appState.roomCode
+      );
+      const entries = await fetchRoomEntries(room);
+      renderLeaderboardTable(entries, "lobbyLeaderboardContainer");
+      renderLeaderboardTable(entries, "resultsLeaderboardContainer");
+      renderLeaderboardTable(entries, "modalLeaderboardBody");
+      if (showNotify) showToast("Leaderboard synced!");
+    }
+
+    function openQuickLeaderboard() {
+      const room = sanitizeRoom(
+        appState.status === "idle"
+          ? document.getElementById("inputRoomCode").value
+          : appState.roomCode
+      );
+      document.getElementById("modalRoomTitle").textContent = room;
+      document.getElementById("leaderboardModal").classList.add("open");
+      refreshLeaderboard(false);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function onBackdropClick(event, id) {
+      if (event.target && event.target.id === id) closeModal(id);
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        ["leaderboardModal", "submitModal", "loadPaperModal"].forEach(closeModal);
+      }
+    });
+
+    function startTest() {
+      const nameInput = document.getElementById("inputCandidateName").value.trim();
+      const roomInput = sanitizeRoom(document.getElementById("inputRoomCode").value);
+      const agreed = document.getElementById("chkDeclaration").checked;
+
+      if (!nameInput) {
+        showToast("Please enter your name first.");
+        document.getElementById("inputCandidateName").focus();
+        return;
+      }
+      if (!agreed) {
+        showToast("Please check the instructions box to begin.");
+        return;
+      }
+
+      const durationSec = parseInt(document.getElementById("selectDuration").value, 10) || activePaper.defaultDurationSec;
+      const negativeMark = parseInt(document.getElementById("selectNegativeMark").value, 10);
+
+      appState = {
+        ...appState,
+        candidateName: nameInput,
+        roomCode: roomInput,
+        durationSec,
+        remainingSec: durationSec,
+        negativeMark: isNaN(negativeMark) ? -1 : negativeMark,
+        status: "in_progress",
+        currentIndex: 0,
+        startedAt: Date.now(),
+        submittedAt: null,
+        analysisFilter: "all",
+        responses: initResponses()
+      };
+
+      appState.responses[activePaper.questions[0].id].status = "not_answered";
+
+      saveSession();
+      publishParticipantStatus();
+      switchScreen("exam");
+      renderQuestion();
+      renderPalette();
+      startTimer();
+      startPresenceHeartbeat();
+      showToast(`Test started in room ${roomInput}`);
+    }
+
+    function switchScreen(screenName) {
+      document.getElementById("lobbyScreen").classList.toggle("hidden", screenName !== "lobby");
+      document.getElementById("examScreen").classList.toggle("hidden", screenName !== "exam");
+      document.getElementById("resultsScreen").classList.toggle("hidden", screenName !== "results");
+      document.getElementById("btnSubmitTop").classList.toggle("hidden", screenName !== "exam");
+      document.getElementById("headerTimerBox").classList.toggle("hidden", screenName !== "exam");
+    }
+
+    function formatClock(sec) {
+      const safe = Math.max(0, Math.floor(sec));
+      const hrs = Math.floor(safe / 3600);
+      const mins = Math.floor((safe % 3600) / 60);
+      const secs = safe % 60;
+      return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (appState.status !== "in_progress") {
+          clearInterval(timerInterval);
+          return;
+        }
+        appState.remainingSec -= 1;
+        updateTimerDisplay();
+        if (appState.remainingSec % 10 === 0) saveSession();
+        if (appState.remainingSec <= 0) {
+          clearInterval(timerInterval);
+          showToast("Time up! Submitting your test automatically.");
+          finalizeSubmission();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("timerDisplay");
+      el.textContent = formatClock(appState.remainingSec);
+      el.classList.toggle("danger", appState.remainingSec <= 180);
+    }
+
+    function startPresenceHeartbeat() {
+      clearInterval(presenceInterval);
+      presenceInterval = setInterval(() => {
+        if (appState.status === "in_progress") publishParticipantStatus();
+        refreshLeaderboard(false);
+      }, 12000);
+    }
+
+    function jumpToSubject(subjName) {
+      const idx = activePaper.questions.findIndex(q => (q.subject || "").toLowerCase() === subjName.toLowerCase());
+      if (idx >= 0) goToIndex(idx);
+    }
+
+    function renderQuestion() {
+      const q = activePaper.questions[appState.currentIndex];
+      if (!q) return;
+
+      const resp = appState.responses[q.id] || { answer: null, status: "not_visited" };
+      if (resp.status === "not_visited") {
+        resp.status = "not_answered";
+        appState.responses[q.id] = resp;
+      }
+
+      const currentSubj = (q.subject || "").toLowerCase();
+      document.querySelectorAll(".subj-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", (btn.dataset.subj || "").toLowerCase() === currentSubj);
+      });
+
+      document.getElementById("examCandidateName").textContent = appState.candidateName;
+      document.getElementById("examAvatar").textContent = (appState.candidateName[0] || "C").toUpperCase();
+      document.getElementById("examRoomBadge").textContent = `Room: ${appState.roomCode}`;
+
+      const isMcq = q.type === "mcq";
+      document.getElementById("qTypeBadge").textContent = isMcq ? "Single Choice MCQ" : "Numerical Value";
+      document.getElementById("qPosBadge").textContent = "+4 Marks";
+      document.getElementById("qNegBadge").textContent = appState.negativeMark === 0 ? "0 Negative" : `${appState.negativeMark} Negative`;
+      document.getElementById("qPyqBadge").textContent = q.pyq || "JEE Main PYQ";
+
+      document.getElementById("qNumberTitle").textContent = `Question No. ${q.id} of ${activePaper.questions.length}`;
+      const stmtEl = document.getElementById("qStatement");
+      stmtEl.innerHTML = q.text;
+      renderMath(stmtEl);
+
+      const ansArea = document.getElementById("qAnswerArea");
+      if (isMcq) {
+        const letters = ["A", "B", "C", "D"];
+        ansArea.innerHTML = `<div class="options-list">` + q.options.map((opt, idx) => {
+          const key = letters[idx];
+          const selected = resp.answer === key;
+          return `
+            <div class="option-item ${selected ? "selected" : ""}" onclick="selectMcqOption('${key}')">
+              <span class="option-key">${key}</span>
+              <div class="opt-math">${opt}</div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+        renderMath(ansArea);
+      } else {
+        const valStr = resp.answer !== null && resp.answer !== undefined ? String(resp.answer) : "";
+        ansArea.innerHTML = `
+          <div class="num-panel">
+            <label class="form-label" for="numAnswerInput">Enter Numerical Answer</label>
+            <input type="text" id="numAnswerInput" class="num-display mono" value="${escapeHtml(valStr)}" placeholder="0" oninput="onNumInputChange(this.value)" />
+            <div class="keypad-grid">
+              ${["7","8","9","4","5","6","1","2","3","0","-","."].map(k =>
+                `<button type="button" class="key-btn" onclick="pressNumKey('${k}')">${k}</button>`
+              ).join("")}
+              <button type="button" class="key-btn" style="grid-column: span 2; background:#fee2e2; color:#991b1b;" onclick="backspaceNumKey()">Backspace</button>
+              <button type="button" class="key-btn" style="background:#f1f5f9;" onclick="clearResponse()">Clear</button>
+            </div>
+          </div>
+        `;
+      }
+
+      renderPalette();
+      saveSession();
+    }
+
+    function selectMcqOption(key) {
+      const q = activePaper.questions[appState.currentIndex];
+      const resp = appState.responses[q.id];
+      resp.answer = key;
+      resp.status = (resp.status === "review" || resp.status === "review_ans") ? "review_ans" : "answered";
+      renderQuestion();
+    }
+
+    function onNumInputChange(val) {
+      const cleaned = val.replace(/[^0-9.-]/g, "");
+      const q = activePaper.questions[appState.currentIndex];
+      const resp = appState.responses[q.id];
+      if (cleaned.trim() === "") {
+        resp.answer = null;
+        resp.status = (resp.status === "review" || resp.status === "review_ans") ? "review" : "not_answered";
+      } else {
+        resp.answer = cleaned.trim();
+        resp.status = (resp.status === "review" || resp.status === "review_ans") ? "review_ans" : "answered";
+      }
+      const inputEl = document.getElementById("numAnswerInput");
+      if (inputEl && inputEl.value !== cleaned) inputEl.value = cleaned;
+      renderPalette();
+      saveSession();
+    }
+
+    function pressNumKey(k) {
+      const inputEl = document.getElementById("numAnswerInput");
+      const curr = inputEl ? inputEl.value : "";
+      if (k === "-" && curr.length > 0) return;
+      if (k === "." && curr.includes(".")) return;
+      onNumInputChange(curr + k);
+    }
+
+    function backspaceNumKey() {
+      const inputEl = document.getElementById("numAnswerInput");
+      const curr = inputEl ? inputEl.value : "";
+      onNumInputChange(curr.slice(0, -1));
+    }
+
+    function clearResponse() {
+      const q = activePaper.questions[appState.currentIndex];
+      const resp = appState.responses[q.id];
+      resp.answer = null;
+      resp.status = "not_answered";
+      renderQuestion();
+    }
+
+    function saveAndNext() { goToIndex(appState.currentIndex + 1); }
+    function prevQuestion() { goToIndex(appState.currentIndex - 1); }
+
+    function markForReviewAndNext() {
+      const q = activePaper.questions[appState.currentIndex];
+      const resp = appState.responses[q.id];
+      const hasAns = resp.answer !== null && resp.answer !== undefined && String(resp.answer).trim() !== "";
+      resp.status = hasAns ? "review_ans" : "review";
+      goToIndex(appState.currentIndex + 1);
+    }
+
+    function goToIndex(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= activePaper.questions.length) idx = activePaper.questions.length - 1;
+      appState.currentIndex = idx;
+      renderQuestion();
+    }
+
+    function renderPalette() {
+      const container = document.getElementById("dynamicPaletteContainer");
+      let cAns = 0, cNotAns = 0, cNotVis = 0, cRev = 0, cRevAns = 0;
+
+      const grouped = new Map();
+      activePaper.questions.forEach((q, idx) => {
+        const resp = appState.responses[q.id] || { answer: null, status: "not_visited" };
+        let stClass = "st-not-visited";
+        if (resp.status === "answered") { stClass = "st-answered"; cAns++; }
+        else if (resp.status === "not_answered") { stClass = "st-not-answered"; cNotAns++; }
+        else if (resp.status === "review") { stClass = "st-review"; cRev++; }
+        else if (resp.status === "review_ans") { stClass = "st-review-ans"; cRevAns++; }
+        else { cNotVis++; }
+
+        const isCurrent = idx === appState.currentIndex ? "current-q" : "";
+        const btnHtml = `<button type="button" class="p-btn st-shape ${stClass} ${isCurrent}" onclick="goToIndex(${idx})">${q.id}</button>`;
+        const secTitle = q.subject ? `Section: ${q.subject}` : "Questions";
+        if (!grouped.has(secTitle)) grouped.set(secTitle, []);
+        grouped.get(secTitle).push(btnHtml);
+      });
+
+      let fullHtml = "";
+      grouped.forEach((btns, title) => {
+        fullHtml += `<div class="palette-section-title">${escapeHtml(title)}</div>`;
+        fullHtml += `<div class="palette-grid">${btns.join("")}</div>`;
+      });
+      container.innerHTML = fullHtml;
+
+      document.getElementById("cntAnswered").textContent = cAns;
+      document.getElementById("cntNotAnswered").textContent = cNotAns;
+      document.getElementById("cntNotVisited").textContent = cNotVis;
+      document.getElementById("cntReview").textContent = cRev;
+      document.getElementById("cntReviewAns").textContent = cRevAns;
+    }
+
+    function openSubmitConfirm() {
+      let answered = 0, unvisited = 0, review = 0;
+      activePaper.questions.forEach(q => {
+        const r = appState.responses[q.id];
+        const hasAns = r && r.answer !== null && r.answer !== undefined && String(r.answer).trim() !== "";
+        if (hasAns) answered++;
+        if (r && r.status === "not_visited") unvisited++;
+        if (r && (r.status === "review" || r.status === "review_ans")) review++;
+      });
+
+      document.getElementById("submitSummaryCounts").innerHTML = `
+        <div><strong>Total Questions:</strong> ${activePaper.questions.length}</div>
+        <div><strong>Answered:</strong> ${answered}</div>
+        <div><strong>Not Visited:</strong> ${unvisited}</div>
+        <div><strong>Marked for Review:</strong> ${review}</div>
+      `;
+      document.getElementById("submitModal").classList.add("open");
+    }
+
+    function evaluateAttempt() {
+      let score = 0, correctCount = 0, wrongCount = 0, unattemptedCount = 0;
+      const subjectScores = {};
+
+      const details = activePaper.questions.map(q => {
+        const subj = q.subject || "General";
+        if (!subjectScores[subj]) subjectScores[subj] = { score: 0, max: 0, correct: 0, wrong: 0 };
+        subjectScores[subj].max += 4;
+
+        const resp = appState.responses[q.id] || { answer: null };
+        const rawAns = resp.answer;
+        const attempted = rawAns !== null && rawAns !== undefined && String(rawAns).trim() !== "";
+
+        if (!attempted) {
+          unattemptedCount++;
+          return { q, userAnswer: "Not Attempted", verdict: "unattempted", marksDelta: 0 };
+        }
+
+        let isCorrect = false;
+        if (q.type === "mcq") {
+          isCorrect = String(rawAns).trim().toUpperCase() === String(q.correct).trim().toUpperCase();
+        } else {
+          const numUser = parseFloat(String(rawAns).trim());
+          const numCorr = parseFloat(String(q.correct).trim());
+          isCorrect = !isNaN(numUser) && !isNaN(numCorr) && Math.abs(numUser - numCorr) < 1e-6;
+        }
+
+        if (isCorrect) {
+          correctCount++;
+          score += 4;
+          subjectScores[subj].score += 4;
+          subjectScores[subj].correct += 1;
+          return { q, userAnswer: String(rawAns).trim(), verdict: "correct", marksDelta: 4 };
+        }
+
+        wrongCount++;
+        const neg = appState.negativeMark;
+        score += neg;
+        subjectScores[subj].score += neg;
+        subjectScores[subj].wrong += 1;
+        return { q, userAnswer: String(rawAns).trim(), verdict: "wrong", marksDelta: neg };
+      });
+
+      const attemptedTotal = correctCount + wrongCount;
+      const accuracy = attemptedTotal > 0 ? Math.round((correctCount / attemptedTotal) * 1000) / 10 : 0;
+      const timeTakenSec = Math.max(1, appState.durationSec - appState.remainingSec);
+
+      return { score, maxScore: activePaper.questions.length * 4, correctCount, wrongCount, unattemptedCount, accuracy, timeTakenSec, subjectScores, details };
+    }
+
+    async function finalizeSubmission() {
+      closeModal("submitModal");
+      clearInterval(timerInterval);
+      clearInterval(presenceInterval);
+
+      appState.status = "submitted";
+      appState.submittedAt = Date.now();
+      const evalRes = evaluateAttempt();
+
+      saveSession();
+      await publishParticipantStatus({
+        score: evalRes.score,
+        correct: evalRes.correctCount,
+        wrong: evalRes.wrongCount,
+        unattempted: evalRes.unattemptedCount,
+        accuracy: evalRes.accuracy,
+        timeTakenSec: evalRes.timeTakenSec
+      });
+
+      renderResultsScreen(evalRes);
+      switchScreen("results");
+      await refreshLeaderboard(false);
+      showToast("Submitted! Your score is live on the leaderboard.");
+    }
+
+    function renderResultsScreen(evalRes) {
+      document.getElementById("resultCandidateMeta").textContent =
+        `${appState.candidateName} • Room: ${appState.roomCode} • Time Taken: ${formatDurationShort(evalRes.timeTakenSec)}`;
+      document.getElementById("resultsRoomCode").textContent = appState.roomCode;
+
+      document.getElementById("summaryStatsGrid").innerHTML = `
+        <div class="stat-box"><div class="stat-label">Total Score</div><div class="stat-val mono">${evalRes.score} / ${evalRes.maxScore}</div></div>
+        <div class="stat-box"><div class="stat-label">Correct (+4)</div><div class="stat-val mono" style="color:var(--success);">${evalRes.correctCount}</div></div>
+        <div class="stat-box"><div class="stat-label">Wrong Mistakes</div><div class="stat-val mono" style="color:var(--danger);">${evalRes.wrongCount}</div></div>
+        <div class="stat-box"><div class="stat-label">Unattempted</div><div class="stat-val mono">${evalRes.unattemptedCount}</div></div>
+        <div class="stat-box"><div class="stat-label">Accuracy</div><div class="stat-val mono">${evalRes.accuracy}%</div></div>
+      `;
+
+      const subjEntries = Object.entries(evalRes.subjectScores || {});
+      document.getElementById("subjectStatsGrid").innerHTML = subjEntries.map(([subj, st]) => `
+        <div class="stat-box" style="background:#f1f5f9;">
+          <div class="stat-label">${escapeHtml(subj)}</div>
+          <div class="stat-val mono" style="font-size:19px;">${st.score} / ${st.max}</div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">+${st.correct} Correct • ${st.wrong} Wrong</div>
+        </div>
+      `).join("");
+
+      const allPill = document.querySelector('.filter-pill[data-filter="all"]');
+      if (allPill) allPill.textContent = `All (${activePaper.questions.length})`;
+
+      document.querySelectorAll(".filter-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.filter === appState.analysisFilter);
+      });
+
+      renderPrivateAnalysis(evalRes.details);
+    }
+
+    function setAnalysisFilter(filter, btnEl) {
+      appState.analysisFilter = filter;
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const evalRes = evaluateAttempt();
+      renderPrivateAnalysis(evalRes.details);
+    }
+
+    function renderPrivateAnalysis(details) {
+      const container = document.getElementById("privateAnalysisList");
+      const filtered = details.filter(d => appState.analysisFilter === "all" || d.verdict === appState.analysisFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="padding:18px; text-align:center; color:var(--text-muted); font-size:13px;">No questions in this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const { q, userAnswer, verdict, marksDelta } = item;
+        const vClass = verdict === "correct" ? "v-correct" : verdict === "wrong" ? "v-wrong" : "v-unattempted";
+        const vText = verdict === "correct"
+          ? `Correct (${marksDelta >= 0 ? "+" + marksDelta : marksDelta})`
+          : verdict === "wrong"
+          ? `Wrong (${marksDelta})`
+          : "Unattempted (0)";
+        const deltaText = marksDelta > 0 ? `+${marksDelta}` : `${marksDelta}`;
+
+        return `
+          <div class="analysis-item ${verdict}">
+            <div class="analysis-top">
+              <div><strong>Q.${q.id}</strong> <span class="badge badge-pyq">${escapeHtml(q.pyq || "")}</span></div>
+              <span class="verdict-badge ${vClass}">${vText}</span>
+            </div>
+            <div style="font-size:14px; margin-bottom:8px;">${q.text}</div>
+            <div style="font-size:13px; display:flex; gap:14px; flex-wrap:wrap;">
+              <span><strong>Your Answer:</strong> <span class="mono">${escapeHtml(userAnswer)}</span></span>
+              <span><strong>Correct Answer:</strong> <span class="mono" style="color:var(--success);">${escapeHtml(q.correct)}</span></span>
+              <span><strong>Marks:</strong> <span class="mono">${deltaText}</span></span>
+            </div>
+            <div class="sol-box"><strong>Solution:</strong> ${q.solution}</div>
+          </div>
+        `;
+      }).join("");
+
+      renderMath(container);
+    }
+
+    function reattemptTest() {
+      appState.status = "idle";
+      saveSession();
+      switchScreen("lobby");
+      startTest();
+    }
+
+    function backToLobby() {
+      clearInterval(timerInterval);
+      clearInterval(presenceInterval);
+      appState.status = "idle";
+      saveSession();
+      switchScreen("lobby");
+      refreshLeaderboard(false);
+    }
+
+    function openLoadPaperModal() {
+      document.getElementById("paperJsonInput").value = JSON.stringify(activePaper, null, 2);
+      document.getElementById("loadPaperModal").classList.add("open");
+    }
+
+    function resetDefaultPaper() {
+      savePaper(clonePaper(DEFAULT_PAPER));
+      document.getElementById("paperJsonInput").value = JSON.stringify(activePaper, null, 2);
+      showToast("Reset to built-in 40-question JEE Main Part Test (3).");
+    }
+
+    function applyCustomPaperJson() {
+      try {
+        const raw = document.getElementById("paperJsonInput").value.trim();
+        const parsed = JSON.parse(raw);
+        const qList = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.questions) ? parsed.questions : null);
+
+        if (!qList || qList.length === 0) {
+          showToast("JSON must include a non-empty questions array.");
+          return;
+        }
+
+        const normalized = {
+          id: (!Array.isArray(parsed) && parsed.id) ? parsed.id : "custom-paper-" + Date.now(),
+          title: (!Array.isArray(parsed) && parsed.title) ? parsed.title : "Custom JEE Mock Test",
+          subject: (!Array.isArray(parsed) && parsed.subject) ? parsed.subject : "JEE MOCK TEST",
+          defaultDurationSec: (!Array.isArray(parsed) && parseInt(parsed.defaultDurationSec, 10)) || 5400,
+          questions: qList.map((q, i) => ({
+            id: q.id ?? i + 1,
+            type: q.type === "numerical" ? "numerical" : "mcq",
+            subject: q.subject || "General",
+            pyq: q.pyq || "Custom Test",
+            text: q.text || "",
+            options: Array.isArray(q.options) ? q.options : [],
+            correct: String(q.correct ?? ""),
+            solution: q.solution || "Solution not provided."
+          }))
+        };
+
+        savePaper(normalized);
+        appState.responses = initResponses();
+        appState.currentIndex = 0;
+        appState.remainingSec = normalized.defaultDurationSec;
+        saveSession();
+        closeModal("loadPaperModal");
+        showToast(`Loaded "${normalized.title}" (${normalized.questions.length} Qs).`);
+        if (appState.status === "in_progress") renderQuestion();
+      } catch (e) {
+        showToast("Invalid JSON syntax. Please check brackets and quotes.");
+      }
+    }
+
+    function saveSession() {
+      safeStorageSet(localStorage, STORAGE_KEYS.session, JSON.stringify({
+        candidateName: appState.candidateName,
+        roomCode: appState.roomCode,
+        durationSec: appState.durationSec,
+        negativeMark: appState.negativeMark,
+        status: appState.status,
+        currentIndex: appState.currentIndex,
+        remainingSec: appState.remainingSec,
+        startedAt: appState.startedAt,
+        submittedAt: appState.submittedAt,
+        analysisFilter: appState.analysisFilter,
+        responses: appState.responses
+      }));
+    }
+
+    function restoreSession() {
+      try {
+        const raw = safeStorageGet(localStorage, STORAGE_KEYS.session);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || !saved.candidateName) return;
+
+        appState = {
+          ...appState,
+          ...saved,
+          responses: { ...initResponses(), ...(saved.responses || {}) }
+        };
+
+        document.getElementById("inputCandidateName").value = appState.candidateName || "";
+        document.getElementById("inputRoomCode").value = appState.roomCode || "JEE-PT3-2026";
+      } catch (e) {}
+    }
+
+    (function boot() {
+      updatePaperHeader();
+      restoreSession();
+
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = params.get("room");
+      if (urlRoom) {
+        const cleanRoom = sanitizeRoom(urlRoom);
+        appState.roomCode = cleanRoom;
+        document.getElementById("inputRoomCode").value = cleanRoom;
+      }
+
+      onRoomCodeChange();
+
+      if (appState.status === "in_progress") {
+        switchScreen("exam");
+        renderQuestion();
+        renderPalette();
+        startTimer();
+        startPresenceHeartbeat();
+        publishParticipantStatus();
+      } else if (appState.status === "submitted") {
+        const evalRes = evaluateAttempt();
+        renderResultsScreen(evalRes);
+        switchScreen("results");
+        refreshLeaderboard(false);
+      } else {
+        switchScreen("lobby");
+        refreshLeaderboard(false);
+      }
+    })();
+  </script>
+</body>
+</html>
